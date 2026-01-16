@@ -12,6 +12,7 @@
       <a href="/sql">SQL.js</a>
       <a href="/python">Pyodide</a>
       <a href="/custom">Custom</a>
+      <a href="/assemblyscript">ASC</a>
     </nav>
   </header>
 

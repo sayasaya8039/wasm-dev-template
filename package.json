@@ -12,7 +12,12 @@
     "format": "biome format ./src --write",
     "wasm:build": "cd rust-wasm && wasm-pack build --target web",
     "wasm:build:release": "cd rust-wasm && wasm-pack build --target web --release",
-    "build:all": "npm run wasm:build && npm run build"
+    "build:all": "npm run wasm:build && npm run build",
+    "asbuild:debug": "./node_modules/.bin/asc assembly/index.ts --target debug",
+    "asbuild:release": "./node_modules/.bin/asc assembly/index.ts --target release",
+    "asbuild": "pnpm run asbuild:debug && pnpm run asbuild:release",
+    "test": "node tests",
+    "start": "npx serve ."
   },
   "devDependencies": {
     "@biomejs/biome": "^1.9.4",
@@ -20,6 +25,7 @@
     "@sveltejs/kit": "^2.15.0",
     "@sveltejs/vite-plugin-svelte": "^4.0.0",
     "@types/sql.js": "^1.4.9",
+    "assemblyscript": "^0.28.9",
     "svelte": "^5.16.0",
     "svelte-check": "^4.1.0",
     "typescript": "^5.7.0",
@@ -31,5 +37,11 @@
     "pdfjs-dist": "^4.9.155",
     "pyodide": "^0.27.0",
     "sql.js": "^1.11.0"
+  },
+  "exports": {
+    ".": {
+      "import": "./static/wasm/assemblyscript.js",
+      "types": "./static/wasm/assemblyscript.d.ts"
+    }
   }
 }
